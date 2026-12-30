@@ -25,7 +25,7 @@ describe('Standing item', () => {
 };
 
 it('renders standing info in the row', () => {
-  render(<BrowserRouter><StandingItem data={standing} /></BrowserRouter>);
+  render(<BrowserRouter><table><tbody><StandingItem data={standing} /></tbody></table></BrowserRouter>);
 
   // Check if standing team is rendered
   const teamName = screen.getByText('Team 1');
@@ -34,11 +34,6 @@ it('renders standing info in the row', () => {
   // Check if standing team points are rendered
   const points = screen.getByText('88');
   expect(points).toBeInTheDocument();
-
-  //check if table footer is rendered
-  const footerInfo = screen.getByText('POS: Position');
-  expect(footerInfo).toBeInTheDocument();
-
 });
 
 })

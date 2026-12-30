@@ -82,4 +82,24 @@ describe('Competition List', () => {
     //Check if competition country is rendered
     expect(screen.getByText("Country 2")).toBeInTheDocument();
   });
+
+  it("Renders the api error instead of Loading...", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(competitionsService, "list").mockRejectedValue({ response: { data: { message: "Request limit reached" } } });
+
+    render(<BrowserRouter><CompetitionsList /></BrowserRouter>);
+
+    expect(await screen.findByText(/Request limit reached/)).toBeInTheDocument();
+    expect(screen.queryByText("Loading...")).not.toBeInTheDocument();
+  });
+
+  it("Renders the network error when there is no api response", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(competitionsService, "list").mockRejectedValue(new Error("Network Error"));
+
+    render(<BrowserRouter><CompetitionsList /></BrowserRouter>);
+
+    expect(await screen.findByText(/Network Error/)).toBeInTheDocument();
+    expect(screen.queryByText("Loading...")).not.toBeInTheDocument();
+  });
 });

@@ -34,14 +34,15 @@ export default function CompetitionSeasons() {
       })
   }, [code]);
 
+  // Render the error before the loading component, as there is no data when the api call fails
+  if (fetchError) return (<ErrorAlert message={fetchError} />);
+
   // Render the loading component while data is being fetched from the api
   if (Object.keys(competition).length === 0) return (<Loading />);
 
   return (
     <>
       <CompetitionHeader competition={competition} />
-
-      {fetchError && <ErrorAlert message={fetchError} />}
 
       <h2 className="mt-5">Seasons</h2>
 

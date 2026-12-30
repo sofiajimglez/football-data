@@ -90,4 +90,13 @@ describe('Competition seasons', () => {
     expect(screen.getByText("Team 2")).toBeInTheDocument();
   });
 
-})
+  it("Renders the api error instead of Loading...", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(competitionsService, "detail").mockRejectedValue({ response: { data: { message: "Request limit reached" } } });
+
+    render(<BrowserRouter><CompetitionSeasons /></BrowserRouter>);
+
+    expect(await screen.findByText(/Request limit reached/)).toBeInTheDocument();
+    expect(screen.queryByText("Loading...")).not.toBeInTheDocument();
+  });
+});
