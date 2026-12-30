@@ -58,14 +58,15 @@ export default function CompetitionStandings() {
   const onSearch = (value) => setSearch(value);
   const filteredTeams = standings.filter(elem => elem.team.name.toLowerCase().includes(search.toLowerCase()));
 
+  // Render the error before the loading component, as there is no data when the api call fails
+  if (fetchError) return (<ErrorAlert message={fetchError} />);
+
   // Render the loading component while data is being fetched from the api
   if (standings.length === 0) return (<Loading />);
 
   return (
     <>
       <CompetitionHeader competition={competition} />
-
-      {fetchError && <ErrorAlert message={fetchError} />}
 
       <h2 className="mt-5">Standings</h2>
 

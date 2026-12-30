@@ -25,7 +25,7 @@ export default function CompetitionsList() {
       })
       .catch(error => {
         console.error(error);
-        setFetchError(error.response?.data?.message);
+        setFetchError(error.response?.data?.message || error.message || 'An error occurred. Please, try again later.');
       })
   }, []);
 
@@ -35,6 +35,9 @@ export default function CompetitionsList() {
   // Filter competitions based on search input
   const filteredCompetitions = competitions.filter(elem => elem.name.toLowerCase().includes(search.toLowerCase()));
 
+  // Render the error before the loading component, as there is no data when the api call fails
+  if (fetchError) return (<ErrorAlert message={fetchError} />);
+
   // Render the loading component while data is being fetched from the api
   if (competitions.length === 0) return (<Loading />);
 
@@ -43,8 +46,6 @@ export default function CompetitionsList() {
       <h2>Competitions List</h2>
 
       <SearchInput search={search} onSearch={onSearch} placeholder={"Search competition..."} />
-
-      {fetchError && <ErrorAlert message={fetchError} />}
 
       <section className="row gap-4 my-4 mx-2">
         {filteredCompetitions.map(elem => <CompetitionItem key={elem.id} competition={elem} />)}

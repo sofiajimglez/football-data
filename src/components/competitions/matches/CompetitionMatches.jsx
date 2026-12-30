@@ -72,14 +72,15 @@ export default function CompetitionMatches() {
     }
   };
 
+  // Render the error before the loading component, as there is no data when the api call fails
+  if (fetchError) return (<ErrorAlert message={fetchError} />);
+
   // Render the loading component while data is being fetched from the api
   if (matches.length === 0) return (<Loading />);
 
   return (
     <>
       <CompetitionHeader competition={competition} />
-
-      {fetchError && <ErrorAlert message={fetchError} />}
 
       <h2 className="mt-5">Season: {startYear}/{endYear}</h2>
 
