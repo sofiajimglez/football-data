@@ -7,7 +7,7 @@ This web interface is **developed with React** technology on the front-end. To d
 
 ## Prerequisites
 Before running this project, please check that you have the following software installed on your machine:
-- **Node.js**: make sure you have Node.js version 14 or later installed. You can download it from the [oficial website](https://nodejs.org/en)
+- **Node.js**: make sure you have Node.js 22.22.2+, 24.15+ or 26+ installed. You can download it from the [oficial website](https://nodejs.org/en)
 - **npm (Node Package Manager)** is usually bundled with Node.js. You can verify if it's installed by running the following command in your terminal:
 
 ```
